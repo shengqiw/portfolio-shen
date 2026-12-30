@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
 import { site } from "../data/site";
 
 const jsonLd = {
@@ -13,11 +14,19 @@ const jsonLd = {
   description="Shen Wang is a senior software engineer with a computer science degree from Purdue University and experience in cloud services, web platforms and AI tooling."
   jsonLd={jsonLd}
 >
-  <section class="band field intro">
-    <h1>About Shen Wang</h1>
+  <Hero title="About Shen Wang">
     <p>I'm a senior software engineer. I've spent most of my career on web platforms and cloud services inside a large company, and more recently on tools that help teams use AI.</p>
-  </section>
+  </Hero>
   <section class="band split">
+    <h2>What I work on</h2>
+    <dl class="topics">
+      <div><dt>Evals</dt><dd>Fixed test cases that show whether an AI feature got better or worse.</dd></div>
+      <div><dt>Retrieval</dt><dd>Getting the right facts in front of a model before it answers.</dd></div>
+      <div><dt>Agent reliability</dt><dd>Limits, checks and fallbacks for software that acts by itself.</dd></div>
+      <div><dt>Observability</dt><dd>Logs and scores that explain a bad answer after the fact.</dd></div>
+    </dl>
+  </section>
+  <section class="band split corn">
     <h2>Career so far</h2>
     <ol class="steps" reversed>
       <li><span class="when">Now</span><div><h3>Senior software engineer</h3><p>Leading technical work, mentoring newer developers and connecting AI tools to everyday software.</p></div></li>
@@ -26,7 +35,7 @@ const jsonLd = {
       <li><span class="when">2019</span><div><h3>Purdue University</h3><p>Bachelor of Science in Computer Science.</p></div></li>
     </ol>
   </section>
-  <section class="band split" style="padding-top:0">
+  <section class="band split">
     <h2>Tools I know well</h2>
     <p>TypeScript, Node.js, React and Next.js, AWS, microservices, SQL and NoSQL databases, and connecting language models to real applications.</p>
   </section>

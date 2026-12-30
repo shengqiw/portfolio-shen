@@ -1,0 +1,30 @@
+/* Motion for the river scene and the wheat row. */
+.sway{animation:sway 5s ease-in-out infinite alternate}
+.cloud{animation:cloud 50s ease-in-out infinite alternate}
+.flow{animation:flow 6s ease-in-out infinite alternate}
+.sail{animation:sail 38s ease-in-out infinite alternate}
+.wheel{transform-origin:-14px 58px;animation:spin 5s linear infinite}
+.puff{opacity:.75;transform-box:fill-box;transform-origin:center;animation:puff 5.2s linear infinite}
+@keyframes sway{from{transform:translateX(-4px) skewX(-.7deg)}to{transform:translateX(7px) skewX(.9deg)}}
+@keyframes cloud{to{transform:translateX(110px)}}
+@keyframes flow{from{transform:translateX(-26px)}to{transform:translateX(30px)}}
+@keyframes sail{to{transform:translateX(250px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes puff{from{transform:none;opacity:.9}to{transform:translate(-64px,-92px) scale(2.5);opacity:0}}
+@media(prefers-reduced-motion:reduce){.sway,.cloud,.flow,.sail,.wheel,.puff{animation:none}}
+.v0{animation-duration:46s}
+.v1{animation-duration:60s}
+.v2{animation-duration:52s}
+.v3{animation-duration:57s}
+.v4{animation-duration:49s}
+.v5{animation-delay:-0.0s}
+.v6{animation-delay:-1.3s}
+.v7{animation-delay:-2.6s}
+.v8{animation-delay:-2.1s}
+.v9{animation-delay:-0s}
+.v10{animation-delay:-3.9s}
+.v11{animation-delay:-0.9s}
+.v12{animation-delay:-1.8s}
+.v13{animation-delay:-2.7s}
+.v14{animation-delay:-3.6s}
+.v15{animation-delay:-4.5s}

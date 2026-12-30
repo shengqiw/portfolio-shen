@@ -1,6 +1,8 @@
 ---
 import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
+import River from "../components/River.astro";
+import wheat from "../components/wheat.svg.html?raw";
 import { site } from "../data/site";
 import { places } from "../data/places";
 import { featured } from "../data/projects";
@@ -37,52 +39,46 @@ const jsonLd = {
   description="Shen Wang is a senior software engineer working on AI platform engineering: evals, retrieval, agent reliability and observability. See the projects and notes."
   jsonLd={jsonLd}
 >
-  <section class="band field intro">
-    <h1>AI platform engineering by Shen Wang</h1>
-    <p>I'm a senior software engineer. I work on the layer that keeps AI features dependable once people use them. This site has the projects I build to test ideas, and what I learn from them.</p>
-    <div class="actions">
-      <a class="button" href="/projects/">See the projects</a>
-      <a href="/about/">About Shen</a>
-    </div>
+  <section class="hero home">
+    <River tall />
+    <div class="hero-text"><h1>AI that still works after launch</h1></div>
+  </section>
+  <section class="lead">
+    <p>I'm Shen Wang, a senior software engineer. I work on AI platform engineering: the tests, limits and fallbacks that keep AI features dependable once people use them.</p>
+    <a class="button" href="/projects/">See the projects</a>
   </section>
 
-  <section class="places" aria-label="Places">
-    {places.map((p, i) => (
-      <figure>
-        <Image src={p.image} alt={p.alt} widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 40vw" loading="eager" fetchpriority={i === 0 ? "high" : "auto"} quality={72} style={`object-position:${p.focus}`} />
-        <figcaption>{p.name}</figcaption>
-      </figure>
-    ))}
-  </section>
-
-  <section class="band split">
-    <h2>What I work on</h2>
-    <dl class="topics">
-      <div><dt>Evals</dt><dd>Fixed test cases that show whether an AI feature got better or worse.</dd></div>
-      <div><dt>Retrieval</dt><dd>Getting the right facts in front of a model before it answers.</dd></div>
-      <div><dt>Agent reliability</dt><dd>Limits, checks and fallbacks for software that acts by itself.</dd></div>
-      <div><dt>Observability</dt><dd>Logs and scores that explain a bad answer after the fact.</dd></div>
-    </dl>
-  </section>
-
-  <section class="band" style="padding-top:0">
-    <div class="head"><h2>Projects</h2><a href="/projects/">All projects</a></div>
-    <div class="work">
+  <section class="band river-band" aria-label="Projects">
+    <div class="cards">
       {featured.map((p) => (
-        <article>
-          <Image src={p.image} alt={p.alt} widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 50vw" />
-          <h3>{p.name}</h3>
+        <article class={`card ${p.slug}`}>
+          <Image src={p.image} alt={p.alt} widths={[360, 720]} sizes="360px" />
+          <h2>{p.name}</h2>
           <p>{p.summary}</p>
-          <div class="links"><a href={p.live}>Open {p.name}</a><a href={`/projects/#${p.slug}`}>How it works</a></div>
+          <div class="actions"><a class="button" href={p.live}>Open {p.name}</a><a href={`/projects/#${p.slug}`}>How it works</a></div>
         </article>
       ))}
     </div>
   </section>
+  <Fragment set:html={wheat} />
 
-  <section class="band field split">
-    <h2>What I've learned building them</h2>
-    <ul class="titles">
-      {notes.map((n) => <li><a href={`/learning/#${n.id}`}>{n.title}</a></li>)}
-    </ul>
+  <section class="band corn">
+    <h2>What building them taught me</h2>
+    <div class="lessons">
+      {notes.map((n) => <article><h3><a href={`/learning/#${n.id}`}>{n.title}</a></h3><p>{n.summary}</p></article>)}
+    </div>
+  </section>
+
+  <section class="places">
+    <div class="places-text">
+      <h2>Purdue, Boston, the Quad Cities</h2>
+      <p>Most of my career has been web platforms and cloud services inside a large company, and more recently tools that help teams use AI.</p>
+      <div class="actions"><a class="button" href={site.linkedin}>Message me on LinkedIn</a><a href="/about/">About Shen</a></div>
+    </div>
+    <div class="photos">
+      {["Boston", "Purdue University", "Quad Cities"].map((name) => places.find((p) => p.name === name)!).map((p) => (
+        <Image src={p.image} alt={p.alt} widths={[480, 800, 1200]} sizes="(max-width: 900px) 100vw, 55vw" quality={72} style={`object-position:${p.focus}`} />
+      ))}
+    </div>
   </section>
 </Base>

@@ -1,0 +1,7 @@
+---
+import River from "./River.astro";
+interface Props { title: string }
+const { title } = Astro.props;
+---
+<section class="hero"><River /><div class="hero-text"><h1>{title}</h1></div></section>
+<section class="lead"><slot /></section>

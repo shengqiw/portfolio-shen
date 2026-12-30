@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
 import { site } from "../data/site";
 import { featured, others } from "../data/projects";
 
@@ -20,14 +21,13 @@ const jsonLd = {
   description="Projects by Shen Wang: Jeetio, a Clash Royale site with an AI deck builder, Quantum Markets, a 3D hydrogen atom, and earlier web and mobile apps with source code."
   jsonLd={jsonLd}
 >
-  <section class="band field intro">
-    <h1>Projects</h1>
+  <Hero title="Projects">
     <p>Things I build outside work to try ideas. The first two are live and the ones I'm working on now.</p>
-  </section>
+  </Hero>
   <section class="band">
     {featured.map((p) => (
-      <article class="project" id={p.slug}>
-        <a href={p.live}><Image src={p.image} alt={p.alt} widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 50vw" /></a>
+      <article class={`project ${p.slug}`} id={p.slug}>
+        <a href={p.live}><Image src={p.image} alt={p.alt} widths={[360, 720]} sizes="420px" /></a>
         <div>
           <h2>{p.name}</h2>
           <p style="margin-top:12px">{p.summary}</p>
@@ -38,7 +38,7 @@ const jsonLd = {
       </article>
     ))}
   </section>
-  <section class="band" style="padding-top:0">
+  <section class="band corn">
     <h2>More from my GitHub</h2>
     <ul class="rows">
       {others.map((o) => (
