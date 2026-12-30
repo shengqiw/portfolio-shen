@@ -1,16 +1,16 @@
 ---
 import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
 import { notes } from "../data/notes";
 ---
 <Base
   title="What I'm learning about reliable AI | Shen Consultancy"
   description="Short notes by Shen Wang on making AI features reliable: checking model output with code, scoring on a schedule, fallbacks, and testing against known answers."
 >
-  <section class="band field intro">
-    <h1>What I'm learning</h1>
+  <Hero title="What I'm learning">
     <p>Short notes from my own projects. Each one links to the code it came from.</p>
-  </section>
-  <section class="band">
+  </Hero>
+  <div>
     {notes.map((n) => (
       <article class="note split" id={n.id}>
         <h2>{n.title}</h2>
@@ -20,5 +20,5 @@ import { notes } from "../data/notes";
         </div>
       </article>
     ))}
-  </section>
+  </div>
 </Base>

@@ -1,6 +1,6 @@
 import type { ImageMetadata } from "astro";
-import jeetio from "../assets/projects/jeetio.png";
-import quantum from "../assets/projects/quantum-markets.png";
+import jeetio from "../assets/projects/jeetio-logo.png";
+import quantum from "../assets/projects/orbital.jpg";
 
 export interface Featured {
   slug: string;
@@ -28,7 +28,7 @@ export const featured: Featured[] = [
     ],
     stack: "Next.js, React, TypeScript, Gemini",
     image: jeetio,
-    alt: "Jeetio logo, a gorilla in a pirate hat, above the words Clash Royale clan, stats and Deck AI",
+    alt: "Jeetio logo, a gorilla in a pirate hat holding a sword",
     live: "https://www.jeetio.com",
     code: "https://github.com/shengqiw/ClashRoyaleJeetio",
   },

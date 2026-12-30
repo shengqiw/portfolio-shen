@@ -1,10 +1,12 @@
 ---
 import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
 import { places } from "../data/places";
 ---
 <Base title="Photo credits | Shen Consultancy" description="Sources and licences for the photographs used on shenconsultancy.com.">
-  <section class="band field intro"><h1>Photo credits</h1><p>Photos are cropped and resized, and the Quad Cities photo has stronger contrast. The edited Creative Commons photos keep the same licence as their originals.</p></section>
-  <section class="band">
+  <Hero title="Photo credits"><p>Photos are cropped and resized, and the Quad Cities photo has stronger contrast. The edited Creative Commons photos keep the same licence as their originals.</p>
+  </Hero>
+  <section class="band corn">
     <ul class="rows" style="margin-top:0">
       {places.map((p) => (
         <li><h2 style="font-size:1.25rem">{p.name}</h2><p><a href={p.credit.source}>{p.credit.title}</a> by {p.credit.author}</p><a href={p.credit.licenseUrl}>{p.credit.license}</a></li>

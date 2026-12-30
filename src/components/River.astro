@@ -1,0 +1,8 @@
+---
+import tallScene from "./river-tall.svg.html?raw";
+import shortScene from "./river-short.svg.html?raw";
+import "../styles/river.css";
+// "tall" has the whole sky (home page). The other pages use the short one.
+const { tall = false } = Astro.props;
+---
+<Fragment set:html={tall ? tallScene : shortScene} />

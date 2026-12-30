@@ -1,5 +1,8 @@
 ---
-import "@fontsource-variable/schibsted-grotesk";
+import "@fontsource/caprasimo/latin-400.css";
+import "@fontsource-variable/figtree";
+import display from "@fontsource/caprasimo/files/caprasimo-latin-400-normal.woff2?url";
+import textFont from "@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url";
 import "../styles/site.css";
 import { site, nav } from "../data/site";
 
@@ -24,7 +27,9 @@ const og = new URL("/og.jpg", site.url).href;
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#1b3a8f" />
+    <link rel="preload" href={display} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={textFont} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#2b9fe3" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title} />
