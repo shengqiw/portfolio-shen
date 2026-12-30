@@ -1,0 +1,8 @@
+# Shen Consultancy
+
+> The site of Shen Wang, a senior software engineer working on AI platform engineering: evals, retrieval, agent reliability and observability.
+
+- [Projects](https://shenconsultancy.com/projects/): Jeetio, Quantum Markets and earlier apps, with source code.
+- [Learning](https://shenconsultancy.com/learning/): short notes on making AI features reliable.
+- [About](https://shenconsultancy.com/about/): career background.
+- [Resume](https://shenconsultancy.com/resume/)
