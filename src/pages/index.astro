@@ -1,0 +1,88 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import { site } from "../data/site";
+import { places } from "../data/places";
+import { featured } from "../data/projects";
+import { notes } from "../data/notes";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${site.url}/#shen`,
+      name: site.person,
+      alternateName: "Shengqi Wang",
+      jobTitle: "Senior Software Engineer",
+      url: `${site.url}/about/`,
+      sameAs: [site.linkedin, site.github],
+      alumniOf: { "@type": "CollegeOrUniversity", name: "Purdue University" },
+      knowsAbout: ["AI platform engineering", "LLM evaluation", "Retrieval", "Agent reliability", "Observability", "TypeScript", "AWS"],
+    },
+    {
+      "@type": "Organization",
+      "@id": `${site.url}/#org`,
+      name: site.name,
+      legalName: site.legalName,
+      url: `${site.url}/`,
+      founder: { "@id": `${site.url}/#shen` },
+    },
+    { "@type": "WebSite", "@id": `${site.url}/#site`, name: site.name, url: `${site.url}/`, publisher: { "@id": `${site.url}/#org` } },
+  ],
+};
+---
+<Base
+  title="Shen Consultancy | AI platform engineering by Shen Wang"
+  description="Shen Wang is a senior software engineer working on AI platform engineering: evals, retrieval, agent reliability and observability. See the projects and notes."
+  jsonLd={jsonLd}
+>
+  <section class="band field intro">
+    <h1>AI platform engineering by Shen Wang</h1>
+    <p>I'm a senior software engineer. I work on the layer that keeps AI features dependable once people use them. This site has the projects I build to test ideas, and what I learn from them.</p>
+    <div class="actions">
+      <a class="button" href="/projects/">See the projects</a>
+      <a href="/about/">About Shen</a>
+    </div>
+  </section>
+
+  <section class="places" aria-label="Places">
+    {places.map((p, i) => (
+      <figure>
+        <Image src={p.image} alt={p.alt} widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 40vw" loading="eager" fetchpriority={i === 0 ? "high" : "auto"} quality={72} style={`object-position:${p.focus}`} />
+        <figcaption>{p.name}</figcaption>
+      </figure>
+    ))}
+  </section>
+
+  <section class="band split">
+    <h2>What I work on</h2>
+    <dl class="topics">
+      <div><dt>Evals</dt><dd>Fixed test cases that show whether an AI feature got better or worse.</dd></div>
+      <div><dt>Retrieval</dt><dd>Getting the right facts in front of a model before it answers.</dd></div>
+      <div><dt>Agent reliability</dt><dd>Limits, checks and fallbacks for software that acts by itself.</dd></div>
+      <div><dt>Observability</dt><dd>Logs and scores that explain a bad answer after the fact.</dd></div>
+    </dl>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="head"><h2>Projects</h2><a href="/projects/">All projects</a></div>
+    <div class="work">
+      {featured.map((p) => (
+        <article>
+          <Image src={p.image} alt={p.alt} widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 50vw" />
+          <h3>{p.name}</h3>
+          <p>{p.summary}</p>
+          <div class="links"><a href={p.live}>Open {p.name}</a><a href={`/projects/#${p.slug}`}>How it works</a></div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="band field split">
+    <h2>What I've learned building them</h2>
+    <ul class="titles">
+      {notes.map((n) => <li><a href={`/learning/#${n.id}`}>{n.title}</a></li>)}
+    </ul>
+  </section>
+</Base>

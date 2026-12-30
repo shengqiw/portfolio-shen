@@ -1,0 +1,24 @@
+---
+import Base from "../layouts/Base.astro";
+import { notes } from "../data/notes";
+---
+<Base
+  title="What I'm learning about reliable AI | Shen Consultancy"
+  description="Short notes by Shen Wang on making AI features reliable: checking model output with code, scoring on a schedule, fallbacks, and testing against known answers."
+>
+  <section class="band field intro">
+    <h1>What I'm learning</h1>
+    <p>Short notes from my own projects. Each one links to the code it came from.</p>
+  </section>
+  <section class="band">
+    {notes.map((n) => (
+      <article class="note split" id={n.id}>
+        <h2>{n.title}</h2>
+        <div>
+          {n.body.map((t) => <p>{t}</p>)}
+          <p class="meta">From <a href={n.from.href}>{n.from.label}</a></p>
+        </div>
+      </article>
+    ))}
+  </section>
+</Base>

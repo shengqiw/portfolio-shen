@@ -1,0 +1,53 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import { site } from "../data/site";
+import { featured, others } from "../data/projects";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Projects by Shen Wang",
+  itemListElement: featured.map((p, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    item: { "@type": "WebApplication", name: p.name, url: p.live, description: p.summary, applicationCategory: "WebApplication", operatingSystem: "Web", author: { "@id": `${site.url}/#shen` } },
+  })),
+};
+---
+<Base
+  title="Projects by Shen Wang | Shen Consultancy"
+  description="Projects by Shen Wang: Jeetio, a Clash Royale site with an AI deck builder, Quantum Markets, a 3D hydrogen atom, and earlier web and mobile apps with source code."
+  jsonLd={jsonLd}
+>
+  <section class="band field intro">
+    <h1>Projects</h1>
+    <p>Things I build outside work to try ideas. The first two are live and the ones I'm working on now.</p>
+  </section>
+  <section class="band">
+    {featured.map((p) => (
+      <article class="project" id={p.slug}>
+        <a href={p.live}><Image src={p.image} alt={p.alt} widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 50vw" /></a>
+        <div>
+          <h2>{p.name}</h2>
+          <p style="margin-top:12px">{p.summary}</p>
+          <ul>{p.points.map((t) => <li>{t}</li>)}</ul>
+          <p class="meta">{p.stack}</p>
+          <div class="links"><a href={p.live}>Open {p.name}</a><a href={p.code}>{p.name} source code</a></div>
+        </div>
+      </article>
+    ))}
+  </section>
+  <section class="band" style="padding-top:0">
+    <h2>More from my GitHub</h2>
+    <ul class="rows">
+      {others.map((o) => (
+        <li>
+          <div><h3>{o.name}</h3><span class="meta">{o.year}</span></div>
+          <div><p>{o.what}</p><p class="meta" style="margin-top:2px">{o.stack}</p></div>
+          <div class="links">{o.live && <a href={o.live} aria-label={`Open ${o.name}`}>Open</a>}<a href={o.code} aria-label={`${o.name} source code`}>Code</a></div>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>

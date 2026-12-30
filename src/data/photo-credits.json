@@ -1,0 +1,17 @@
+{
+  "quad": {
+    "alt": "The Quad Cities from the air, with the Mississippi River curving between farmland and towns",
+    "focus": "45% 45%",
+    "credit": { "title": "Quad Cities Area, Iowa-Illinois Border at Mississippi River", "author": "Ken Lund", "source": "https://www.flickr.com/photos/75683070@N00/7981549007", "license": "CC BY-SA 2.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/" }
+  },
+  "purdue": {
+    "alt": "Stone and iron archway reading Purdue University over a campus path",
+    "focus": "50% 40%",
+    "credit": { "title": "Arched entryway to the Purdue University campus", "author": "Carol M. Highsmith, Library of Congress", "source": "https://www.loc.gov/item/2016631522", "license": "No known restrictions", "licenseUrl": "https://www.loc.gov/rr/print/res/482_high.html" }
+  },
+  "boston": {
+    "alt": "Boston's Back Bay skyline across the Charles River in evening light",
+    "focus": "54% 50%",
+    "credit": { "title": "Boston skyline from Longfellow Bridge", "author": "King of Hearts", "source": "https://commons.wikimedia.org/wiki/File:Boston_skyline_from_Longfellow_Bridge_September_2017_panorama_2.jpg", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/" }
+  }
+}

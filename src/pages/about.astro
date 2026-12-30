@@ -1,0 +1,41 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../data/site";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  mainEntity: { "@type": "Person", "@id": `${site.url}/#shen`, name: site.person, jobTitle: "Senior Software Engineer", sameAs: [site.linkedin, site.github] },
+};
+---
+<Base
+  title="About Shen Wang, senior software engineer | Shen Consultancy"
+  description="Shen Wang is a senior software engineer with a computer science degree from Purdue University and experience in cloud services, web platforms and AI tooling."
+  jsonLd={jsonLd}
+>
+  <section class="band field intro">
+    <h1>About Shen Wang</h1>
+    <p>I'm a senior software engineer. I've spent most of my career on web platforms and cloud services inside a large company, and more recently on tools that help teams use AI.</p>
+  </section>
+  <section class="band split">
+    <h2>Career so far</h2>
+    <ol class="steps" reversed>
+      <li><span class="when">Now</span><div><h3>Senior software engineer</h3><p>Leading technical work, mentoring newer developers and connecting AI tools to everyday software.</p></div></li>
+      <li><span class="when">Since 2020</span><div><h3>Enterprise software</h3><p>Cloud services, internal platforms and secure web apps, mostly in TypeScript on AWS.</p></div></li>
+      <li><span class="when">2018 to 2022</span><div><h3>Startups and small businesses</h3><p>Front-end lead for a startup, and websites for local companies, including search visibility.</p></div></li>
+      <li><span class="when">2019</span><div><h3>Purdue University</h3><p>Bachelor of Science in Computer Science.</p></div></li>
+    </ol>
+  </section>
+  <section class="band split" style="padding-top:0">
+    <h2>Tools I know well</h2>
+    <p>TypeScript, Node.js, React and Next.js, AWS, microservices, SQL and NoSQL databases, and connecting language models to real applications.</p>
+  </section>
+  <section class="band field split">
+    <h2>Get in touch</h2>
+    <div>
+      <p>LinkedIn is the best way to reach me. My code is on GitHub.</p>
+      <div class="actions"><a class="button" href={site.linkedin}>Message me on LinkedIn</a><a href={site.github}>GitHub profile</a></div>
+    </div>
+  </section>
+  <section class="band"><p class="meta">The opinions on this site are my own and don't represent my employer.</p></section>
+</Base>
