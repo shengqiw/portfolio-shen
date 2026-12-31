@@ -58,6 +58,13 @@ const jsonLd = {
           <div class="actions"><a class="button" href={p.live}>Open {p.name}</a><a href={`/projects/#${p.slug}`}>How it works</a></div>
         </article>
       ))}
+      <article class="card picks">
+        <div>
+          <h2>Daily picks</h2>
+          <p>Each morning Claude compares prediction market prices with other odds and suggests a few picks. I make the final call. It's my private tool, so it asks for a sign-in.</p>
+        </div>
+        <a class="button" href={site.picks}>Open Daily picks</a>
+      </article>
     </div>
   </section>
   <Fragment set:html={wheat} />
