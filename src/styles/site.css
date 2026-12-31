@@ -64,6 +64,9 @@ a:hover { text-decoration-thickness: 3px; }
 .card > p { margin-top: 14px; flex: 1; }
 .card img { height: clamp(240px, 25vw, 320px); width: auto; object-fit: contain; align-self: center; margin-bottom: 26px; }
 .card.quantum-markets { background: #081f45; color: #fff; }
+.card.picks { grid-column: 1 / -1; background: var(--corn); flex-flow: row wrap; align-items: center; justify-content: space-between; gap: 20px 48px; }
+.card.picks > div { flex: 1 1 min(480px, 100%); }
+.card.picks p { margin-top: 12px; }
 .wheatrow { display: block; width: 100%; height: max(90px, 9.03vw); background: var(--river); }
 .lessons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 64px; margin-top: 36px; }
 .lessons h3 { margin-bottom: 8px; }

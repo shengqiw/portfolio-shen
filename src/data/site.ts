@@ -5,6 +5,7 @@ export const site = {
   person: "Shen Wang",
   linkedin: "https://www.linkedin.com/in/wangshengqi",
   github: "https://github.com/shengqiw",
+  picks: "https://picks.shenconsultancy.com",
 };
 
 export const nav = [
